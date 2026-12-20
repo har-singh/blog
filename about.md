@@ -17,4 +17,6 @@ This blog is a personal space where I document what I'm learning: firewalls, loa
 
 I find writing helps me understand things better — and if it helps someone else along the way, even better.
 
+This blog moved from WordPress to GitHub Pages using [jsanz's starter](https://github.com/jsanz/gh-pages-minima-starter). It is built with Jekyll and Minima. AI assistants have helped with troubleshooting, writing posts, and maintaining the site.
+
 Find me on [GitHub](https://github.com/har-singh).
