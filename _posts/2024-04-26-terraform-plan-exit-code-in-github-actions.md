@@ -55,7 +55,7 @@ echo "tfplan_exit_code=$code" >> "$GITHUB_OUTPUT"
 
 The `exit "$code"` in the last branch is the line that is easiest to omit and most costly to forget. `set +e` hands error handling to the script. Without an explicit exit, a plan that fails with a syntax error writes "Plan failed" to the summary and the step still finishes green, which is worse than the problem this step set out to solve. Test the error path as deliberately as the two happy paths: for example, break a variable name on a branch and confirm the run turns red.
 
-The final line publishes the code as a step output. Given `id: plan`, a later step can skip `apply` when there is nothing to apply, using `if: steps.plan.outputs.tfplan_exit_code == '2'`.
+The final line publishes the code as a step output. Given `id: plan`, a later step can run `apply` only when there is something to apply, using `if: steps.plan.outputs.tfplan_exit_code == '2'`; an empty plan (code 0) skips it.
 
 ## What changes
 
