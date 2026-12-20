@@ -7,13 +7,13 @@ comments: true
 categories: [git]
 ---
 
-In 2024 our Azure infrastructure was deployed by GitHub Actions workflows that ran `terraform plan` and then, if requested, `terraform apply`. Every run finished with the same green tick. To find out whether a plan would change anything, someone had to open the log and scroll to `Plan: 3 to add, 0 to change, 1 to destroy`. Few people did, especially on the many runs where nothing had changed.
+A deployment workflow that runs `terraform plan` ends with a green tick whether the plan proposes forty changes or none. The tick certifies only that the plan *ran*. To learn whether the infrastructure has **drifted**, meaning whether reality has moved away from the code, someone has to open the log and find the line `Plan: 3 to add, 0 to change, 1 to destroy`. On a quiet day that is a pointless scroll, and on a busy day it is easy to skip.
 
-I wanted the run's summary page to say, in one line, which of three things had happened: **no changes**, **changes to review**, or **the plan failed**. This post shows how I did that, the two traps I hit, and the version we still use.
+What a reviewer needs is one sentence on the run's summary page: **no changes**, **changes to review**, or **the plan failed**. Terraform already computes that sentence. It only needs to be read.
 
-## The exit code already knows
+## Three outcomes in one number
 
-`terraform plan` can report the result in its exit code when you add `-detailed-exitcode`:
+With `-detailed-exitcode`, `terraform plan` encodes its result in the process exit status:
 
 | Exit code | Meaning |
 |---|---|
@@ -21,15 +21,13 @@ I wanted the run's summary page to say, in one line, which of three things had h
 | 1 | Error |
 | 2 | Plan succeeded, changes present |
 
-GitHub Actions gives each step a file, `$GITHUB_STEP_SUMMARY`. Markdown appended to it appears on the run's summary page. So the step only has to map the exit code to a sentence and append it to the file.
+GitHub Actions gives every step a file, `$GITHUB_STEP_SUMMARY`. Markdown appended to it appears on the run's summary page. Mapping the code to a sentence is a few lines of Bash. Two defaults stand in the way.
 
-## Trap 1: the step stops before you can read the code
+## Two defaults that swallow the code
 
-GitHub Actions runs `bash` steps with `-e`, so any non-zero exit code ends the step at once. Exit code 2, which means *success, with changes*, therefore stops the step before the next line can read `$?`. The first version turned this behaviour off with `set +e` and then read `$?`.
+**`bash -e`.** GitHub Actions runs `bash` steps with *errexit*, so any non-zero status ends the step at once. Exit code 2, *success with changes*, therefore kills the step before the next line can read `$?`. Wrapping the plan in `set +e … set -e` lets the script inspect the code.
 
-## Trap 2: the wrapper hides the code
-
-`hashicorp/setup-terraform` installs a wrapper around the `terraform` binary by default. The wrapper is a small Node.js script that captures stdout, stderr and the exit code as step outputs. It also decides how the step ends. It treats 0 and 2 as success and fails the step on anything else. With the wrapper in place, the shell never sees Terraform's own exit code. To get it back, I turned the wrapper off:
+**The `setup-terraform` wrapper.** By default, `hashicorp/setup-terraform` puts a small Node.js wrapper around the `terraform` binary. The wrapper exposes stdout, stderr and the exit code as step outputs, and it also decides the step's fate: 0 and 2 count as success, anything else as failure. The shell sees the wrapper's verdict, not Terraform's own code. Switching the wrapper off restores the raw code:
 
 ```yaml
 - uses: hashicorp/setup-terraform@v3
@@ -37,9 +35,7 @@ GitHub Actions runs `bash` steps with `-e`, so any non-zero exit code ends the s
     terraform_wrapper: false
 ```
 
-## The bug in the first version
-
-The first version, merged on 26 April 2024, wrote the right sentence for every code. However, `set +e` meant the step **succeeded even when the plan failed**. It wrote "Error occurred" to the summary and then carried on, so the run still showed a green tick. A week later we fixed it by exiting with Terraform's code on anything other than 0 or 2:
+## The step
 
 ```bash
 set +e
@@ -57,19 +53,17 @@ esac
 echo "tfplan_exit_code=$code" >> "$GITHUB_OUTPUT"
 ```
 
-The last line passes the result to later steps. For example, if the step has `id: plan`, a later step can skip `apply` when there is nothing to apply, using `if: steps.plan.outputs.tfplan_exit_code == '2'`.
+The `exit "$code"` in the last branch is the line that is easiest to omit and most costly to forget. `set +e` hands error handling to the script. Without an explicit exit, a plan that fails with a syntax error writes "Plan failed" to the summary and the step still finishes green, which is worse than the problem this step set out to solve. Test the error path as deliberately as the two happy paths: for example, break a variable name on a branch and confirm the run turns red.
 
-## What I learnt
+The final line publishes the code as a step output. Given `id: plan`, a later step can skip `apply` when there is nothing to apply, using `if: steps.plan.outputs.tfplan_exit_code == '2'`.
 
-- **Green no longer means "nothing changed".** It means "the plan is valid". The summary page says whether anything changed, without opening the log.
-- **When you take over error handling, test the error path.** `set +e` stops Bash from failing the step on error, so the script must do it. I had tested exit codes 0 and 2, but not 1.
-- **Read what your setup actions install.** One default (`terraform_wrapper: true`) changed the meaning of `$?` without any warning.
+## What changes
 
-The idea lasted. By 2026 the same step also wrote a table of resource changes for each plan to the summary, built from `terraform show -json`.
+The green tick now means something narrower and more honest: *the plan is valid*. Whether anything will change appears one click away, without reading the log. The broader rule is to read what a setup action installs. One default, `terraform_wrapper: true`, quietly changes what `$?` means. When a script takes error handling over from the shell, it inherits the shell's duty to fail loudly.
 
 ## References
 
-- HashiCorp, [`terraform plan` `-detailed-exitcode`](https://developer.hashicorp.com/terraform/cli/commands/plan#detailed-exitcode)
-- HashiCorp, [`setup-terraform` and its wrapper](https://github.com/hashicorp/setup-terraform#inputs)
+- HashiCorp, [`terraform plan`: `-detailed-exitcode`](https://developer.hashicorp.com/terraform/cli/commands/plan#detailed-exitcode)
+- HashiCorp, [`setup-terraform` inputs and wrapper](https://github.com/hashicorp/setup-terraform#inputs)
 - GitHub, [Adding a job summary](https://docs.github.com/actions/using-workflows/workflow-commands-for-github-actions#adding-a-job-summary)
-- GitHub, [Default shell options for `bash` steps](https://docs.github.com/actions/using-workflows/workflow-syntax-for-github-actions#exit-codes-and-error-action-preference)
+- GitHub, [Exit codes and error action preference](https://docs.github.com/actions/using-workflows/workflow-syntax-for-github-actions#exit-codes-and-error-action-preference)
