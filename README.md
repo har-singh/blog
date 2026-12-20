@@ -1,4 +1,4 @@
-# Harpreet's Learning Blog
+# Technical Notes & Discoveries
 
 A personal space to share experience, thoughts, and technical notes — mostly around networking, security, and infrastructure.
 
