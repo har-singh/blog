@@ -2,16 +2,10 @@
 
 A personal space to share experience, thoughts, and technical notes — mostly around networking, security, and infrastructure.
 
-🔗 [blog.geekfive.co.uk](https://blog.geekfive.co.uk)
+Visit [blog.geekfive.co.uk](https://blog.geekfive.co.uk).
 
-## About
+The site uses Jekyll and Minima and is published with GitHub Pages. It was migrated from WordPress using [jsanz's starter](https://github.com/jsanz/gh-pages-minima-starter).
 
-Migrated from WordPress to GitHub Pages using [jsanz's guide](README-original.md) as reference. Built with Jekyll and the Minima theme.
+To preview it locally, install Ruby and Bundler, then run `bundle install` and `bundle exec jekyll serve`.
 
-LLMs (ChatGPT, GitHub Copilot Claude Opus 4.5 (preview)) have been helpful for troubleshooting, writing posts, and maintaining this blog.
-
-## Lessons Learned
-
-- GitHub repos have a **Pages** section where you can change the reference branch for deployment
-- Dependabot's `remediate` option runs a workflow and creates a PR with fixes — useful for staying on top of vulnerabilities
-- When troubleshooting `Gemfile.lock` issues, sometimes deleting and running `bundle install` fresh helps, but sticking with `gem 'github-pages'` keeps things GitHub Pages compatible
+Project context: [vision](docs/VISION.md) and [architecture](docs/ARCHITECTURE.md).
