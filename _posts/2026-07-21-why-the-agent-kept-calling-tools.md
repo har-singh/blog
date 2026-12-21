@@ -2,7 +2,6 @@
 layout: post
 title: I gave the agent the answer. Why did it look it up again?
 date: 2026-07-21 12:00
-author: har-singh
 comments: true
 categories: [blog]
 ---

@@ -2,7 +2,6 @@
 layout: post
 title: Finding a link I remember from a newsletter
 date: 2024-08-16 12:00
-author: har-singh
 comments: true
 categories: [blog]
 ---

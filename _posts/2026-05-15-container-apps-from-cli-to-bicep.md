@@ -2,7 +2,6 @@
 layout: post
 title: Replacing the create-or-update script for an Azure Container App
 date: 2026-05-15 12:00
-author: har-singh
 comments: true
 categories: [azure]
 ---

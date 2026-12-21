@@ -2,7 +2,6 @@
 layout: post
 title: Disable IPv6 on Debian
 date: 2022-06-15 13:06
-author: har-singh
 comments: true
 categories: [linux]
 ---

@@ -2,7 +2,6 @@
 layout: post
 title: I asked for a shorter handover and made it harder to use
 date: 2026-12-16 12:00
-author: har-singh
 comments: true
 categories: [blog]
 ---

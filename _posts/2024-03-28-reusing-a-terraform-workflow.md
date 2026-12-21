@@ -2,7 +2,6 @@
 layout: post
 title: One Terraform workflow with several starting points
 date: 2024-03-28 12:00
-author: har-singh
 comments: true
 categories: [git]
 ---

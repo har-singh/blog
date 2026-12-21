@@ -2,7 +2,6 @@
 layout: post
 title: Why removing temperature fixed my Azure Foundry request
 date: 2026-07-13 12:00
-author: har-singh
 comments: true
 categories: [azure]
 ---

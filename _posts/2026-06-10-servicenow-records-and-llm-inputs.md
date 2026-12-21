@@ -2,7 +2,6 @@
 layout: post
 title: What should an AI assistant see from a ServiceNow record?
 date: 2026-06-10 12:00
-author: har-singh
 comments: true
 categories: [blog]
 ---

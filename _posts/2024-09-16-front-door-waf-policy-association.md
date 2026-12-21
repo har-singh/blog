@@ -2,7 +2,6 @@
 layout: post
 title: "Azure Front Door: where does the WAF policy actually apply?"
 date: 2024-09-16 12:00
-author: har-singh
 comments: true
 categories: [azure]
 ---

@@ -2,7 +2,6 @@
 layout: post
 title: Why I stopped using the F5 session ID as a database key
 date: 2026-12-17 12:00
-author: har-singh
 comments: true
 categories: [f5]
 ---

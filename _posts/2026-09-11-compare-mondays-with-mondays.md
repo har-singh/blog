@@ -2,7 +2,6 @@
 layout: post
 title: "Azure costs: compare Mondays with Mondays"
 date: 2026-09-11 12:00
-author: har-singh
 comments: true
 categories: [azure]
 ---

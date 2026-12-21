@@ -2,7 +2,6 @@
 layout: post
 title: 10 Splunk Search Tips So Fast Your License Will Thank You
 date: 2025-05-16 12:00
-author: har-singh
 comments: true
 categories: [blog]
 ---

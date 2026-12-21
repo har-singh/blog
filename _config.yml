@@ -1,6 +1,6 @@
 title: Technical Notes & Discoveries
 description: Space to share experience and thoughts
-author: "Harpreet Singh"
+author: "H. Singh"
 url: "https://blog.geekfive.co.uk"
 
 remote_theme: jekyll/minima
@@ -15,6 +15,13 @@ github_username: har-singh
 
 # Blog settings
 show_excerpts: true
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      author: "H. Singh"
 
 minima:
   date_format: "%Y-%m-%d"

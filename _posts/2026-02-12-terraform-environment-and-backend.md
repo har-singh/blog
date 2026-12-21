@@ -2,7 +2,6 @@
 layout: post
 title: "Terraform: selecting dev twice"
 date: 2026-02-12 12:00
-author: har-singh
 comments: true
 categories: [azure]
 ---

@@ -2,7 +2,6 @@
 layout: post
 title: Why two copies of the same Copilot chat had different lengths
 date: 2026-11-10 12:00
-author: har-singh
 comments: true
 categories: [blog]
 ---

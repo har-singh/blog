@@ -2,7 +2,6 @@
 layout: post
 title: Generating more than one Terraform file with Python and Jinja
 date: 2022-12-12 12:00
-author: har-singh
 comments: true
 categories: [azure]
 ---

@@ -4,7 +4,7 @@ layout: page
 title: About me
 ---
 
-I'm Harpreet — a network and security engineer with a curiosity for how things work under the hood.
+I'm H. Singh — a network and security engineer with a curiosity for how things work under the hood.
 
 This blog is a personal space where I document what I'm learning: firewalls, load balancers, Linux, Azure, Git, and whatever else catches my attention.
 

@@ -2,7 +2,6 @@
 layout: post
 title: Generating the handover for a new Azure landing zone
 date: 2023-12-20 12:00
-author: har-singh
 comments: true
 categories: [azure]
 ---

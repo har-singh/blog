@@ -2,7 +2,6 @@
 layout: post
 title: "F5 iControl REST: keep the reference as well as the name"
 date: 2021-10-20 12:00
-author: har-singh
 comments: true
 categories: [f5]
 ---

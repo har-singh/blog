@@ -2,7 +2,6 @@
 layout: post
 title: A certificate configuration tool that doesn't need a server
 date: 2026-07-03 12:00
-author: har-singh
 comments: true
 categories: [f5]
 ---

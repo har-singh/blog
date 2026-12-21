@@ -2,7 +2,6 @@
 layout: post
 title: Which price did my dashboard use last Thursday?
 date: 2026-08-14 12:00
-author: har-singh
 comments: true
 categories: [blog]
 ---

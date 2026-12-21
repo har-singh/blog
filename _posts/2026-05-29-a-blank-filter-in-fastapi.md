@@ -2,7 +2,6 @@
 layout: post
 title: "FastAPI: an optional integer and an empty form field"
 date: 2026-05-29 10:00
-author: har-singh
 comments: true
 categories: [blog]
 ---

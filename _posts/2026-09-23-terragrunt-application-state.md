@@ -2,7 +2,6 @@
 layout: post
 title: What did Terragrunt add to my Terraform setup?
 date: 2026-09-23 12:00
-author: har-singh
 comments: true
 categories: [azure]
 ---

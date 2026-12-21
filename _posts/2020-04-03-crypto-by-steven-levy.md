@@ -2,7 +2,6 @@
 layout: post
 title: Crypto by Steven Levy
 date: 2020-04-03 13:33
-author: har-singh
 comments: true
 categories: [books]
 ---

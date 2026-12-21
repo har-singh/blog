@@ -2,7 +2,6 @@
 layout: post
 title: Who made that Azure Foundry call through API Management?
 date: 2026-11-23 10:00
-author: har-singh
 comments: true
 categories: [azure]
 ---

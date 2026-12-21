@@ -2,7 +2,6 @@
 layout: post
 title: What did the chatbot actually search for?
 date: 2025-05-13 12:00
-author: har-singh
 comments: true
 categories: [azure]
 ---

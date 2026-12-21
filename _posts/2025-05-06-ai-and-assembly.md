@@ -2,7 +2,6 @@
 layout: post
 title: "Prompting Isn't New, It's the Next Step: The Evolution of How We Talk to Machines"
 date: 2025-05-06 12:50
-author: har-singh
 comments: true
 categories: [blog]
 ---

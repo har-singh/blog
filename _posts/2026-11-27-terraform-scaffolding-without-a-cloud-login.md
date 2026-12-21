@@ -2,7 +2,6 @@
 layout: post
 title: Why should I need an Azure login to create a Terraform directory?
 date: 2026-11-27 12:00
-author: har-singh
 comments: true
 categories: [azure]
 ---

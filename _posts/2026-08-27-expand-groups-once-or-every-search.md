@@ -2,7 +2,6 @@
 layout: post
 title: Expanding nested groups once or on every search
 date: 2026-08-27 12:00
-author: har-singh
 comments: true
 categories: [networking]
 ---

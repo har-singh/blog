@@ -2,7 +2,6 @@
 layout: post
 title: Comparing phone numbers from two vCard exports
 date: 2026-07-02 12:00
-author: har-singh
 comments: true
 categories: [blog]
 ---
