@@ -31,5 +31,6 @@ exclude:
   - Gemfile.lock
   - LICENSE
   - README.md
+  - docs
   - node_modules
   - vendor
