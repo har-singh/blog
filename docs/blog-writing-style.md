@@ -12,21 +12,20 @@ Make examples safe for publication and claims proportionate to their evidence. E
 
 ## Established terms as writing aids
 
-These terms name useful lenses, not complete templates. Use only the part that fits the blog; the boundary column prevents importing conventions that conflict with the intended voice or dated record.
+Use these terms to draft and review, not as templates.
 
-| Term | Useful application | Boundary |
+| Term | Take | Leave |
 |---|---|---|
-| **Every Page Is Page One**; self-contained topic | Establish enough context for a reader who lands directly on the post. | Links can enrich a post, but must not supply context it needs to make sense. |
-| **SCQ / SCQA** | Use situation, complication, and the reader's question to find the point the post must answer. | A planning aid, not required headings or a fixed sequence of paragraphs. |
-| **STAR** | Borrow the progression from situation to result when it helps explain a real example. | It is an interview-response method; do not import its first-person, retrospective voice as the default. |
-| **Show, don't tell**; **metadiscourse** | Let evidence and examples carry the account; remove unnecessary sentences about the post itself. | Do not leave essential reasoning implicit. Subject-led headings help navigation and are not the same as announcing a formula. |
-| **Grice's maxim of quantity**; **concision** | Give the reader enough to follow and learn, then stop. | Do not use a target word count or brevity as a reason to omit necessary context. |
-| **Contemporaneous record**; **hindsight bias**; **anachronism** | Preserve what was known at the post's date; distinguish later corrections or findings. | A dated post is not a ban on later updates; make the later perspective explicit and dated. |
-| **Self-mention** | Use “I” where the author's observation, decision, or test matters. | Selective first person is not a prohibition on first person. |
-| **Terms of art**; **gloss**; **contextual definition** | Keep precise domain vocabulary and make unfamiliar words legible in context. | Rich vocabulary is not obscurity; do not use a term merely to sound impressive. |
-| **Tier 2 / Tier 3 vocabulary** | Consider useful general and domain-specific vocabulary as opportunities for learning. | This educational classification is not a quota or a requirement to increase lexical density. |
-| **Diátaxis** | Distinguish a practical how-to from an explanation of a concept or decision. | A classification framework, not a writing voice or a rule that every post has only one kind of content. |
-| **Sanitisation**; documentation examples | Use fictional or reserved values in public examples. | Prefer standards-reserved examples, such as TEST-NET IPv4 ranges, over real internal identifiers. |
+| **Every Page Is Page One** (Baker) | Give each post enough context to stand alone. | Links in place of necessary context. |
+| **SCQ** (Minto) | Use the situation and complication to find the reader's question. | SCQ as required headings or a fixed order. |
+| **STAR** | Trace the situation, task, action, and result. | The interview convention of first-person retrospect as the default voice. |
+| **Metadiscourse** (Hyland) | Cut unnecessary narration about the text. Keep headings that name the subject. | Announcing the structure or making readers infer essential reasoning. |
+| **Self-mention** (Hyland) | Use "I" when it matters who observed, chose, or tested. | A blanket ban on "I". |
+| **Grice's maxim of quantity** | Include enough for the reader to follow and use the lesson, then stop. | A word count as the test for completeness. |
+| **Contemporaneous record** | Write from the post's date. Mark later findings with a dated update or follow-up. | Folding newer knowledge into the original account. |
+| **Gloss**; **terms of art**; Tier 2/3 vocabulary | Keep the precise word and make its meaning clear in context. | A vaguer word that loses the distinction. |
+| **Diátaxis** | Distinguish a how-to from an explanation. | Forcing every post into one type. |
+| **Sanitisation**; reserved examples | Use fictional or reserved values, such as `example.com` and documentation addresses. | Real internal identifiers. |
 
 The blog's wider purpose can be described as **learning in public**. Short discoveries may resemble **TIL** posts; the dated archive also serves as a record of learning. These names describe the blog's purpose, not a required form for each post. A **digital garden** usually presents evolving notes; preserve the distinction between that model and posts whose original account remains anchored to its date.
 
