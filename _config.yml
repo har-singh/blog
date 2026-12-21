@@ -34,10 +34,12 @@ header_pages:
 
 exclude:
   - .gitignore
+  - AGENTS.md
   - Gemfile
   - Gemfile.lock
   - LICENSE
   - README.md
   - docs
+  - memory.md
   - node_modules
   - vendor
