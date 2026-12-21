@@ -2,7 +2,6 @@
 layout: post
 title: Azure Firewall Kusto Query - AZFW vs AzureFirewall Categories
 date: 2025-11-29 11:45
-author: har-singh
 comments: true
 categories: [azure]
 ---

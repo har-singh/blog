@@ -2,7 +2,6 @@
 layout: post
 title: "Which subnet contains this address? Ask for the longest prefix"
 date: 2026-08-12 12:00
-author: har-singh
 comments: true
 categories: [networking]
 ---

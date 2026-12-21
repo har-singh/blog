@@ -2,7 +2,6 @@
 layout: post
 title: .git and .gitignore When They Appear Multiple Times
 date: 2025-11-28 12:00
-author: har-singh
 comments: true
 categories: [git]
 ---

@@ -2,7 +2,6 @@
 layout: post
 title: Currency vs Accounting Format in Excel
 date: 2025-11-28 12:00
-author: har-singh
 comments: true
 categories: [blog]
 ---

@@ -2,7 +2,6 @@
 layout: post
 title: Disable Bing Search in Windows 10 Start Menu
 date: 2025-05-18 13:40
-author: har-singh
 comments: true
 categories: [blog]
 ---

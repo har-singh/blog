@@ -2,7 +2,6 @@
 layout: post
 title: Azure App Service Plan vs Function App Containers – Clearing the Confusion
 date: 2025-05-23 09:48
-author: har-singh
 comments: true
 categories: [blog]
 ---

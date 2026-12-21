@@ -2,7 +2,6 @@
 layout: post
 title: High Throughput Ethernet ASICs by Justin Pietsch
 date: 2020-09-24 18:13
-author: har-singh
 comments: true
 categories: [networking]
 ---

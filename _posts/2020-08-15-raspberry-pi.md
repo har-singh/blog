@@ -2,7 +2,6 @@
 layout: post
 title: Raspberry Pi Web Server Setup
 date: 2020-08-15 10:30
-author: har-singh
 comments: true
 categories: [linux]
 ---

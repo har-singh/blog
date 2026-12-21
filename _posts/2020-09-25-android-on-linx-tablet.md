@@ -2,7 +2,6 @@
 layout: post
 title: Android on Linx tablet
 date: 2020-09-25 17:49
-author: har-singh
 comments: true
 categories: [linux]
 ---

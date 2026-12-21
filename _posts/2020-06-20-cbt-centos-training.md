@@ -2,7 +2,6 @@
 layout: post
 title: CBT CentOS Training
 date: 2020-06-20 16:43
-author: har-singh
 comments: true
 categories: [linux]
 ---
