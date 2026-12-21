@@ -4,17 +4,8 @@ layout: page
 title: About me
 ---
 
-I'm H. Singh — a network and security engineer with a curiosity for how things work under the hood.
+I'm H. Singh. My background is in networking and security. I now work on cloud platforms and use infrastructure as code and Python to automate operational tasks. I also explore where AI assistants complement conventional software.
 
-This blog is a personal space where I document what I'm learning: firewalls, load balancers, Linux, Azure, Git, and whatever else catches my attention.
-
-**Areas I work with:**
-- F5 BIG-IP & load balancing
-- Check Point, Bluecoat & firewall technologies
-- Linux administration (CentOS, Debian)
-- Azure networking & cloud infrastructure
-- Scripting & automation
-
-I find writing helps me understand things better — and if it helps someone else along the way, even better.
+I write about what I learn while building tools, troubleshooting systems and documenting how they work. Writing helps me understand what worked and why; the notes give others a starting point when they face a similar problem.
 
 Find me on [GitHub](https://github.com/har-singh).
