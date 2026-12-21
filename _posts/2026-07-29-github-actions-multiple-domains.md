@@ -2,7 +2,6 @@
 layout: post
 title: "GitHub Actions: what happened to the second custom domain?"
 date: 2026-07-29 15:00
-author: har-singh
 comments: true
 categories: [git]
 ---

@@ -2,7 +2,6 @@
 layout: post
 title: Check Point learning
 date: 2020-10-22 17:42
-author: har-singh
 comments: true
 categories: [security]
 ---

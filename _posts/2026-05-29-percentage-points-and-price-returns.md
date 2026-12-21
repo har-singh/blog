@@ -2,7 +2,6 @@
 layout: post
 title: Why my four-week price change was wrong after a repurchase
 date: 2026-05-29 14:00
-author: har-singh
 comments: true
 categories: [blog]
 ---

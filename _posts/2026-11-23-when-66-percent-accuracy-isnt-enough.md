@@ -2,7 +2,6 @@
 layout: post
 title: "A classifier scored 66%. A blind guess scored 76%"
 date: 2026-11-23 16:00
-author: har-singh
 comments: true
 categories: [blog]
 ---

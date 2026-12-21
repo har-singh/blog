@@ -1,12 +1,11 @@
 # Memory
 
-**Focus**: Bringing the 52 recovered posts of `5b3461d` up to the owner's post standard. Eight samples rewritten, at least one per year 2021–2026: F5 APM log join, F5 certificate expiry, ARP tables for BYOIP, landing zone handover, Terraform plan exit code, PWA offline data, longest-prefix match, classifier accuracy.
+**Focus**: The [blog writing standard](docs/blog-writing-style.md) guides the review of eight recovered posts.
 
 **Next steps**
-- The owner reviews the eight samples against the standard.
-- Then apply the standard to the remaining 44 posts, or park or drop them.
+- The owner reviews the eight sample posts against the writing standard.
+- Decide what to do with the remaining 44 recovered posts after that review.
 
 **Backlog**
-- Jekyll rendering of the rewrites unverified: no Ruby on this host.
-- Topic organisation report for `resume-hs/reports/` proposed but not written; superseded by the sample rewrites.
-- The writing standard is not yet recorded in `AGENTS.md` or a style document; `docs/VISION.md` may need the lessons, how-to and memory purpose.
+- Decide whether the [vision](docs/VISION.md) should also cover practical how-tos and preserving learning over time.
+- Jekyll rendering of the rewrites remains unverified because Ruby and Bundler are unavailable on this host.

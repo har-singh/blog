@@ -2,7 +2,6 @@
 layout: post
 title: Writing the first prompt at the end of the conversation
 date: 2026-11-30 12:00
-author: har-singh
 comments: true
 categories: [blog]
 ---

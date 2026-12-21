@@ -2,7 +2,6 @@
 layout: post
 title: Does a monthly credential rotation need the entire Terraform plan?
 date: 2026-09-03 12:00
-author: har-singh
 comments: true
 categories: [azure]
 ---

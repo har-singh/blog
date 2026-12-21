@@ -2,7 +2,6 @@
 layout: post
 title: Turning an Azure Policy report into a useful backlog
 date: 2026-04-02 12:00
-author: har-singh
 comments: true
 categories: [azure]
 ---

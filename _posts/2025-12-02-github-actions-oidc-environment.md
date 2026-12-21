@@ -2,7 +2,6 @@
 layout: post
 title: "GitHub Actions and Azure OIDC: check the environment name"
 date: 2025-12-02 12:00
-author: har-singh
 comments: true
 categories: [azure]
 ---

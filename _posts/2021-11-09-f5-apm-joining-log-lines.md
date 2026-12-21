@@ -2,7 +2,6 @@
 layout: post
 title: "F5 APM logs: joining a username to its client IP by session ID"
 date: 2021-11-09 12:00
-author: har-singh
 comments: true
 categories: [f5]
 ---

@@ -2,7 +2,6 @@
 layout: post
 title: CI vs CD in GitHub Actions
 date: 2025-05-13 11:50
-author: har-singh
 comments: true
 categories: [blog]
 ---

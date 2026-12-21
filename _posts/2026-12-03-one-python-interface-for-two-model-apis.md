@@ -2,7 +2,6 @@
 layout: post
 title: One Python interface for two model APIs
 date: 2026-12-03 12:00
-author: har-singh
 comments: true
 categories: [azure]
 ---

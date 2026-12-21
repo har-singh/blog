@@ -2,7 +2,6 @@
 layout: post
 title: One tap, two uploads, one point
 date: 2026-10-30 12:00
-author: har-singh
 comments: true
 categories: [blog]
 ---

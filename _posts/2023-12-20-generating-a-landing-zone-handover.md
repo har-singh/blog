@@ -2,7 +2,6 @@
 layout: post
 title: Generating the handover for a new Azure landing zone
 date: 2023-12-20 12:00
-author: har-singh
 comments: true
 categories: [azure]
 ---
@@ -35,6 +34,7 @@ The shared context is the point. If the handover said `sp-dev-shop` while `main.
 
 A shortened template, with example names:
 
+{% raw %}
 ```jinja
 # {{ lz_name }} {{ env|capitalize }} landing zone
 
@@ -54,6 +54,7 @@ OIDC is configured for:
 {% if env == "sbox" %}{% include "handover-sbox-include.jinja" %}
 {% else %}{% include "handover-lz-include.jinja" %}{% endif %}
 ```
+{% endraw %}
 
 Sandboxes and full landing zones need different guidance. A sandbox has an expiry date. A landing zone needs private endpoints, DNS registration and the private runner. Jinja's `include` selects the relevant section, so nobody has to work out which half of a generic document applies to them.
 

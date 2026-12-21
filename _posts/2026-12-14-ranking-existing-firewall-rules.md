@@ -2,7 +2,6 @@
 layout: post
 title: Before writing another firewall rule, which existing rule would I read?
 date: 2026-12-14 12:00
-author: har-singh
 comments: true
 categories: [networking]
 ---

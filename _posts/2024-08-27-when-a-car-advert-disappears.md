@@ -2,7 +2,6 @@
 layout: post
 title: A missing car advert doesn't mean the car was sold
 date: 2024-08-27 12:00
-author: har-singh
 comments: true
 categories: [blog]
 ---

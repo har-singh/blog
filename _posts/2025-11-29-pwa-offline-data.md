@@ -2,7 +2,6 @@
 layout: post
 title: The app opens offline. Where's the data?
 date: 2025-11-29 12:00
-author: har-singh
 comments: true
 categories: [blog]
 ---

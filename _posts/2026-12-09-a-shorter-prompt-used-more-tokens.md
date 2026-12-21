@@ -2,7 +2,6 @@
 layout: post
 title: I shortened the first prompt by 44% and used five times as many tokens
 date: 2026-12-09 12:00
-author: har-singh
 comments: true
 categories: [blog]
 ---

@@ -2,7 +2,6 @@
 layout: post
 title: I collected nearly 3,000 prompts. How many did I write?
 date: 2026-09-30 12:00
-author: har-singh
 comments: true
 categories: [blog]
 ---

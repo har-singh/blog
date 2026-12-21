@@ -2,7 +2,6 @@
 layout: post
 title: An application can run out of capacity below its request-rate limit
 date: 2026-10-14 12:00
-author: har-singh
 comments: true
 categories: [f5]
 ---

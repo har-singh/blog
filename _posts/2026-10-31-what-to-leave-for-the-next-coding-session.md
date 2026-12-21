@@ -2,7 +2,6 @@
 layout: post
 title: What do I leave for the next coding session?
 date: 2026-10-31 12:00
-author: har-singh
 comments: true
 categories: [git]
 ---

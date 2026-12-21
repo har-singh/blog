@@ -2,7 +2,6 @@
 layout: post
 title: "Terraform plan in GitHub Actions: exit code 2 can be good news"
 date: 2024-04-26 12:00
-author: har-singh
 comments: true
 categories: [git]
 ---

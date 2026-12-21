@@ -2,7 +2,6 @@
 layout: post
 title: Counting cached tokens twice in an LLM cost estimate
 date: 2026-11-04 12:00
-author: har-singh
 comments: true
 categories: [azure]
 ---

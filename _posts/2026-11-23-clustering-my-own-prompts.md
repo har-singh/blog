@@ -2,7 +2,6 @@
 layout: post
 title: What 130 topics told me about 7,281 prompts
 date: 2026-11-23 14:00
-author: har-singh
 comments: true
 categories: [blog]
 ---

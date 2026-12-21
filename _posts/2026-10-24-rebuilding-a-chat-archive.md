@@ -2,7 +2,6 @@
 layout: post
 title: How can I rebuild a chat archive without losing old conversations?
 date: 2026-10-24 12:00
-author: har-singh
 comments: true
 categories: [blog]
 ---

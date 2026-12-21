@@ -2,7 +2,6 @@
 layout: post
 title: "Is that /24 really free? Asking the ARP tables"
 date: 2023-02-21 12:00
-author: har-singh
 comments: true
 categories: [networking]
 ---

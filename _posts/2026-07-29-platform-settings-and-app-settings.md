@@ -2,7 +2,6 @@
 layout: post
 title: Which repository should own the Container Apps configuration?
 date: 2026-07-29 11:00
-author: har-singh
 comments: true
 categories: [azure]
 ---

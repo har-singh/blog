@@ -2,7 +2,6 @@
 layout: post
 title: "F5 BIG-IP: which service is using the expiring certificate?"
 date: 2022-11-17 12:00
-author: har-singh
 comments: true
 categories: [f5]
 ---

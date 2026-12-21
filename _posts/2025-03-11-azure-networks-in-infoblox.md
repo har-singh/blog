@@ -2,7 +2,6 @@
 layout: post
 title: Registering Azure network ranges in Infoblox with Terraform
 date: 2025-03-11 12:00
-author: har-singh
 comments: true
 categories: [networking]
 ---

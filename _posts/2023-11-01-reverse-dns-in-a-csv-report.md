@@ -2,7 +2,6 @@
 layout: post
 title: Adding reverse DNS to a CSV report without losing the IP address
 date: 2023-11-01 12:00
-author: har-singh
 comments: true
 categories: [networking]
 ---

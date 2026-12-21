@@ -2,7 +2,6 @@
 layout: post
 title: Reading plain and compressed VPN logs with the same Python parser
 date: 2024-04-30 12:00
-author: har-singh
 comments: true
 categories: [linux]
 ---

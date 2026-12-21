@@ -2,7 +2,6 @@
 layout: post
 title: Git Commands
 date: 2024-03-27 12:30
-author: har-singh
 comments: true
 categories: [git]
 ---
