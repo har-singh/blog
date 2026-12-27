@@ -8,7 +8,7 @@
 
 # Constraints
 
-- Follow the [blog writing style](docs/blog-writing-style.md) when drafting or reviewing posts.
+- Posts follow the [blog writing style](docs/blog-writing-style.md): one shared standard keeps their lessons clear and consistent.
 - Each post teaches something specific and useful: readers gain a lesson or practical skill.
 - Posts are written from their date and distinguish later findings: readers can tell when a lesson was known.
 - Posts use clear, precise language and enough detail without padding: readers can understand and use the lesson.
