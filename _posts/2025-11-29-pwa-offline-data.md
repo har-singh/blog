@@ -1,16 +1,20 @@
 ---
 layout: post
-title: The app opens offline. Where's the data?
+title: Showing cached data when a progressive web app is offline
 date: 2025-11-29 12:00
 comments: true
 categories: [blog]
 ---
 
-A small expenses app I built shows the trap well. It is a React single-page app built with Vite and installed on a phone as a progressive web app (PWA), an ordinary website that the phone treats like an installed app. The data lives in a Google Sheet, read and written through the Sheets API after a Google sign-in. A spreadsheet needs no server or database to run, and the app simply makes it quicker to check and add expenses from a phone.
+A progressive web app (PWA) that "works offline" may only *open* offline: its service worker caches the code, not the data. My expenses app opened in flight mode to a spinner, a sign-in button and no expenses. The fix was to keep a copy of the last loaded data on the device, show it before sign-in, and label it clearly as cached.
 
-The PWA plug-in had already generated a service worker, so the home-screen icon opened even in flight mode. What it opened was a spinner, then a sign-in button, and no expenses. Online, every launch also waited for Google sign-in before showing anything. Technically the app "worked offline". In practice it was useless without a connection.
+## The app
 
-## Three different promises
+The app is a React single-page app built with Vite and installed on a phone as a PWA, an ordinary website that the phone treats like an installed app. The data lives in a Google Sheet, read and written through the Sheets API after a Google sign-in. A spreadsheet needs no server or database, and the app makes it quicker to check and add expenses from a phone.
+
+The PWA plug-in had generated a service worker, so the home-screen icon opened without a connection. Online, every launch also waited for Google sign-in before showing anything.
+
+## Three offline promises
 
 "Works offline" covers three promises, and each needs different storage on the device:
 
@@ -22,9 +26,9 @@ The PWA plug-in had already generated a service worker, so the home-screen icon 
 
 A service worker that precaches the build keeps only the first promise. The second is the one users notice. The third is a synchronisation problem, with conflicts and retries, and deserves a decision rather than a half-measure. This app keeps the first two and openly declines the third.
 
-## Shell, data and honesty
+## Caching the shell
 
-**The shell.** `vite-plugin-pwa` generates a Workbox service worker that precaches every built asset. Google's API scripts get a runtime cache too, because the app cannot even start without them:
+`vite-plugin-pwa` generates a Workbox service worker that precaches every built asset. Google's API scripts get a runtime cache too, because the app cannot start without them:
 
 ```js
 VitePWA({
@@ -39,28 +43,30 @@ VitePWA({
 })
 ```
 
-**The data.** After every successful load, the parsed data goes into `localStorage` with a timestamp:
+## Caching the data
+
+After every successful load, the parsed data goes into `localStorage` with a timestamp:
 
 ```js
 localStorage.setItem("expenses_cache", JSON.stringify({ timestamp: Date.now(), data }));
 ```
 
-One person's expenses are small, so `localStorage` is enough. It is synchronous and limited to a few megabytes. Larger data belongs in IndexedDB.
+One person's expenses are small, so `localStorage`, synchronous and limited to a few megabytes, is enough. Larger data belongs in IndexedDB.
 
-On start-up the app reads that copy and renders the list **before** sign-in. Once sign-in completes, it fetches fresh rows and swaps them in. If the fetch fails, the cached list stays. This is *stale-while-revalidate*: show the stale copy at once, then revalidate it in the background. Here it lives in the app rather than in the service worker, because the data request carries an OAuth access token that exists only after sign-in. A service worker caches requests, and this request cannot be made until the user has signed in.
+On start-up the app renders that copy **before** sign-in. Once sign-in completes, it fetches fresh rows and swaps them in; if the fetch fails, the cached list stays. This is *stale-while-revalidate*: show the stale copy at once, then refresh it in the background. It lives in the app rather than the service worker because the data request carries an OAuth access token that exists only after sign-in.
 
-**The honesty.** A stale list that looks live is worse than no list. A banner states the data's *provenance*, where it came from and how old it may be:
+## Labelling cached data
+
+A stale list that looks live is worse than no list, so a banner says where the data came from:
 
 - 📴 *You're offline – viewing cached data*, when `navigator.onLine` is false
 - 📋 *Viewing cached data – sign in to refresh*, when online but not yet signed in
 
-Adding or editing an expense while offline produces a short message, not a form whose save is doomed to fail. Declining the third promise openly is better than appearing to keep it.
+Adding or editing an expense while offline shows a short message instead of a form whose save would fail.
 
-## Testing without fooling yourself
+## Testing it
 
-Load the list online and note the newest expense. Then **close the app completely**, switch on flight mode and reopen it. A tab left open may still hold the data in memory, which makes the test pass for the wrong reason. A fresh browser profile with no earlier visit is worth a second run. There, an empty cache should read as *no cached data yet*, not as an empty list that suggests there are no expenses.
-
-Naming which offline promise is being built clarifies the work, and labelling old data as old is what makes it useful.
+Load the list online and note the newest expense. Then **close the app completely**, switch on flight mode and reopen it. A tab left open may still hold the data in memory, which makes the test pass for the wrong reason. Run it a second time in a fresh browser profile with no earlier visit: an empty cache should read as *no cached data yet*, not as an empty list that suggests there are no expenses.
 
 ## References
 
