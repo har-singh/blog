@@ -1,11 +1,10 @@
 # Memory
 
-**Focus**: The [blog writing standard](docs/blog-writing-style.md) guides the review of eight recovered posts.
+**Focus**: All 52 recovered posts are rewritten to the [blog writing standard](docs/blog-writing-style.md): plain task-naming titles, problem-first openings, sourced from the private evidence bank.
 
 **Next steps**
-- The owner reviews the eight sample posts against the writing standard.
-- Decide what to do with the remaining 44 recovered posts after that review.
+- The owner reviews the 52 rewritten posts.
 
 **Backlog**
-- Decide whether the [vision](docs/VISION.md) should also cover practical how-tos and preserving learning over time.
-- Jekyll rendering of the rewrites remains unverified because Ruby and Bundler are unavailable on this host.
+- Jekyll rendering of the rewrites remains unverified because Ruby and Bundler are unavailable on this host; the 2022 Jinja post renders correctly under python-liquid, but not yet under Jekyll.
+- Some post categories fit loosely (Terraform under `git`; several under `blog`); changing them changes URLs, since permalinks include categories.

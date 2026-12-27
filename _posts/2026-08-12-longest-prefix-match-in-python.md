@@ -1,14 +1,18 @@
 ---
 layout: post
-title: "Which subnet contains this address? Ask for the longest prefix"
+title: "Finding an address's subnet with longest-prefix match in Python"
 date: 2026-08-12 12:00
 comments: true
 categories: [networking]
 ---
 
-A firewall request usually arrives as prose: *allow the reporting app to reach the database on 1433*. Turning that into a rule means resolving every address in it to **context**: which landing zone owns it, which environment it belongs to, and which policy file the rule belongs in. That context lives in a subnet inventory, a list of CIDR ranges, each annotated with its owner. The lookup sounds like a one-liner: find the range that contains the address.
+When a subnet inventory has overlapping ranges, such as `10.0.0.0/8` and `10.20.3.16/28`, a lookup that returns the first range containing an address gives answers that depend on the order of the file. Routers solved this long ago with *longest-prefix match* (LPM): choose the most specific range that contains the address. Python's `ipaddress` module does it in a few lines.
 
-The one-liner works until the inventory gains *catch-alls*. Add broad entries, such as the campus range or the private blocks `10.0.0.0/8` and `172.16.0.0/12`, so that no address goes unresolved, and an address now sits inside several ranges at once:
+## Why overlapping ranges appear
+
+A firewall request usually arrives as prose: *allow the reporting app to reach the database on 1433*. Turning it into a rule means resolving each address to its context: which landing zone owns it, which environment it belongs to, and which policy file the rule goes in. That context lives in a subnet inventory, a list of CIDR ranges, each annotated with its owner.
+
+Finding the range that contains an address works until the inventory gains *catch-alls*: broad entries, such as the campus range or the private blocks `10.0.0.0/8` and `172.16.0.0/12`, added so that no address goes unresolved. An address then sits inside several ranges at once:
 
 ```text
 10.0.0.0/8       private catch-all
@@ -17,13 +21,11 @@ The one-liner works until the inventory gains *catch-alls*. Add broad entries, s
 10.20.3.16/28    database subnet
 ```
 
-`10.20.3.17` is in all four. A lookup that returns the **first** containing range now answers according to the order of the file. Sorted one way, the database belongs to "private catch-all". Sorted another way, it belongs to its subnet. The answer depends on an accident of editing.
+`10.20.3.17` is in all four. Sorted one way, a first-match lookup says the database belongs to "private catch-all"; sorted another way, to its subnet.
 
-## The router's answer
+## Choosing the longest prefix
 
-Routers met this problem decades ago, and their rule is the *longest-prefix match* (LPM): among all routes that contain the destination, choose the one with the longest prefix, because a longer prefix describes a smaller, more specific network. A `/28` says more about an address than a `/8`. Applied to the inventory, LPM makes catch-alls exactly what they should be: the answer only when nothing more specific exists.
-
-Python's standard library does the arithmetic:
+Among all ranges that contain the address, LPM chooses the one with the longest prefix, because a longer prefix describes a smaller, more specific network: a `/28` says more about an address than a `/8`. Catch-alls then answer only when nothing more specific exists.
 
 ```python
 from ipaddress import ip_address, ip_network
@@ -38,7 +40,7 @@ print(most_specific("10.20.3.17", inventory))   # 10.20.3.16/28
 print(most_specific("10.99.0.1", inventory))    # 10.0.0.0/8
 ```
 
-Shuffle the inventory and the answers stay the same. The result is now *order-independent*: it depends on the data, not on how the data happens to be arranged.
+Shuffle the inventory and the answers stay the same.
 
 Requests often name a range rather than a host, such as *the 10.20.3.0/26 web tier*. The same rule applies with `subnet_of`, which asks whether one network lies wholly inside another:
 
@@ -49,13 +51,9 @@ matches = [n for n in inventory if query.subnet_of(n)]
 
 ## Where the rule stops
 
-Three limits keep the result honest:
-
-- **Ties are data errors.** Two inventory entries with the *same* prefix and the same network make LPM unable to choose. That is not a case for a tie-break rule. It is a duplicate in the inventory, to be reported and fixed.
-- **One address space at a time.** Private ranges repeat. Two isolated networks, or two routing tables on one device, can both contain `10.20.3.0/24`. LPM is meaningful only within a single address space, so choose the space first and then compare prefixes.
-- **Containment is not precedence.** The most specific subnet says where an address *lives*. It does not say which firewall rule will *fire*. Firewall policies are usually evaluated top-down, with the first match winning, a different ordering with its own consequences.
-
-The same rule that has decided routes for decades works just as well in a spreadsheet-sized inventory. Catch-alls become safe to add, and the lookup's answer no longer depends on who last sorted the file.
+- **Ties are data errors.** Two entries for the same network leave LPM unable to choose. That calls for fixing the duplicate in the inventory, not a tie-break rule.
+- **One address space at a time.** Private ranges repeat: two isolated networks, or two routing tables on one device, can both contain `10.20.3.0/24`. Choose the address space first, then compare prefixes.
+- **Containment is not precedence.** The most specific subnet says where an address *lives*, not which firewall rule will *fire*. Firewall policies are usually evaluated top-down, with the first matching rule winning.
 
 ## References
 
