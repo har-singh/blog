@@ -5,9 +5,8 @@ date: 2022-12-12 12:00
 comments: true
 categories: [azure]
 ---
-{% raw %}
 
-Every environment of an Azure landing zone needs the same handful of files: a Terraform backend, provider settings, local values and a GitHub Actions workflow. A Python script that kept those files as multiline strings became awkward once there were four of them. Moving each file into its own Jinja template, with a short YAML map from template to output file, made the templates readable and turned "add another generated file" into a one-line change. Two details needed care: the workflow template contains GitHub's own `${{ }}` expressions, which Jinja tries to evaluate, and the generator must not overwrite files people have already edited.
+Every environment of an Azure landing zone needs the same handful of files: a Terraform backend, provider settings, local values and a GitHub Actions workflow. A Python script that kept those files as multiline strings became awkward once there were four of them. Moving each file into its own Jinja template, with a short YAML map from template to output file, made the templates readable and turned "add another generated file" into a one-line change. Two details needed care: the workflow template contains GitHub's own {% raw %}`${{ }}`{% endraw %} expressions, which Jinja tries to evaluate, and the generator must not overwrite files people have already edited.
 
 ## The files behind each environment
 
@@ -71,6 +70,7 @@ for lz in config["landing_zones"].values():
 
 The backend template shows what the variables fill in:
 
+{% raw %}
 ```jinja
 # Created on {{ date }} by the landing zone generator
 
@@ -83,13 +83,15 @@ terraform {
   }
 }
 ```
+{% endraw %}
 
 For `shop/dev` it produces a `backend.tf` whose state lives in container `crdevshop` under the key `dev.tfstate`. The header comment tells a later reader that the file was generated and when, so they know where to look before editing it.
 
 ## When the output contains braces too
 
-A GitHub Actions workflow refers to secrets and inputs with expressions such as `${{ secrets.AZURE_CLIENT_ID }}`. Jinja sees `{{` and tries to render `secrets.AZURE_CLIENT_ID` as one of its own variables. Jinja's `raw` block passes a section through untouched:
+A GitHub Actions workflow refers to secrets and inputs with expressions such as {% raw %}`${{ secrets.AZURE_CLIENT_ID }}`. Jinja sees `{{`{% endraw %} and tries to render `secrets.AZURE_CLIENT_ID` as one of its own variables. Jinja's `raw` block passes a section through untouched:
 
+{% raw %}
 ```jinja
 name: "{{ lz_name }} {{ env }} deployment"
 
@@ -100,7 +102,7 @@ jobs:
     {% raw %}
       ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
       ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
-{% endraw %}    {{ "{" }}% endraw {{ "%" }}}{% raw %}
+{% endraw %}    {{ "{% endraw " }}%}
 ```
 
 Everything outside the block is still a template; everything inside it reaches the workflow file as written.
@@ -109,7 +111,7 @@ Everything outside the block is still a template; everything inside it reaches t
 
 The `is_file()` check makes the script safe to rerun: it creates directories and files that are missing and leaves existing ones alone, so a new environment can be added to the YAML without disturbing the others or anyone's hand edits. The cost is that a change to a template reaches only newly generated files. Existing environments need the change by hand, or their files deleting and regenerating.
 
-Jinja's default for an unknown variable is an empty string, so a misspelt name in a template produces a file that looks complete and fails later in Terraform. Passing `undefined=StrictUndefined` to `Environment` makes the render raise an error instead. It does not catch a value of the wrong kind: passing the whole environment mapping as `env` renders `{{ env }}` as a Python dictionary, so pass the scalar `env["id"]`, as in the loop above.
+Jinja's default for an unknown variable is an empty string, so a misspelt name in a template produces a file that looks complete and fails later in Terraform. Passing `undefined=StrictUndefined` to `Environment` makes the render raise an error instead. It does not catch a value of the wrong kind: passing the whole environment mapping as `env` renders {% raw %}`{{ env }}`{% endraw %} as a Python dictionary, so pass the scalar `env["id"]`, as in the loop above.
 
 ## Which tool fills in which value
 
@@ -123,7 +125,6 @@ locals {
 ```
 
 Those values come from the state of another deployment and are only known when Terraform runs. Python fills in what the YAML already says, such as directory, storage account and container names; Terraform evaluates references at plan time. Keeping that boundary means the template engine never needs to imitate Terraform.
-{% endraw %}
 
 ## References
 
