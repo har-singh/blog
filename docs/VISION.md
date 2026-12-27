@@ -1,5 +1,3 @@
 # Vision
 
-The blog gives its author a place to record what they learn about networking, security, and infrastructure. Writing helps the author understand these subjects, while the notes give readers a useful way to learn alongside them.
-
-Assumed: 2026-12-20, ad3710b.
+The blog is a lasting record of what its author learns from technical work, from networking and infrastructure to building tools and working with data. Writing helps the author understand what worked and why. Readers can return to a lesson or use a practical how-to when they face a similar problem, without needing to know the original project.

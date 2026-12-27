@@ -6,6 +6,5 @@
 - The owner reviews the 52 rewritten posts.
 
 **Backlog**
-- Decide whether the [vision](docs/VISION.md) should also cover practical how-tos and preserving learning over time.
 - Jekyll rendering of the rewrites remains unverified because Ruby and Bundler are unavailable on this host; the 2022 Jinja post renders correctly under python-liquid, but not yet under Jekyll.
 - Some post categories fit loosely (Terraform under `git`; several under `blog`); changing them changes URLs, since permalinks include categories.
